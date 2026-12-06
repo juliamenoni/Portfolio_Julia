@@ -496,11 +496,12 @@ button {
 
 
 /* =====================================================
-   HABILIDADES — NOVO VISUAL
+   HABILIDADES — NOVO VISUAL CENTRALIZADO
 ===================================================== */
 
 #habilidades {
     background: var(--preto);
+    text-align: center;
 }
 
 #habilidades .subtitulo {
@@ -509,6 +510,7 @@ button {
     font-size: 11px;
     letter-spacing: 2px;
     margin-bottom: 15px;
+    text-align: center;
 }
 
 #habilidades h2 {
@@ -516,6 +518,7 @@ button {
     font-weight: 800;
     letter-spacing: -2px;
     margin-bottom: 15px;
+    text-align: center;
 }
 
 .texto-habilidades {
@@ -523,27 +526,30 @@ button {
     font-size: 14px;
     line-height: 1.8;
     max-width: 600px;
-    margin-bottom: 30px;
+    margin: 0 auto 35px;
+    text-align: center;
 }
 
 .habilidades-container {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 12px;
+    max-width: 1100px;
+    margin: 0 auto;
 }
 
 .habilidade-card {
     position: relative;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
     justify-content: center;
-    min-height: 145px;
+    min-height: 160px;
     padding: 20px;
     background: #0e0e0e;
     border: 1px solid #252525;
     border-radius: 7px;
-    text-align: left;
+    text-align: center;
     overflow: hidden;
     transition: 0.3s ease;
 }
@@ -573,7 +579,7 @@ button {
     width: 32px;
     height: 32px;
     object-fit: contain;
-    margin: 0 0 13px;
+    margin: 0 auto 13px;
     transition: 0.3s ease;
 }
 
@@ -586,17 +592,20 @@ button {
     font-size: 15px;
     font-weight: 700;
     margin-bottom: 6px;
+    text-align: center;
 }
 
 .habilidade-card p {
     color: #888;
     font-size: 11px;
     line-height: 1.6;
+    text-align: center;
 }
 
 .logos-ferramentas {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 8px;
     margin-bottom: 13px;
 }
@@ -791,5 +800,101 @@ footer span {
     .botao-imprimir,
     .gallery-controls {
         display: none !important;
+    }
+}
+
+
+/* =====================================================
+   ENGRENAGEM FLUTUANTE
+===================================================== */
+
+@keyframes flutuar-engrenagem {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+.engrenagem-flutuante {
+    position: fixed;
+    right: 30px;
+    bottom: 30px;
+    width: 65px;
+    height: 65px;
+    z-index: 99;
+    animation: flutuar-engrenagem 3s ease-in-out infinite;
+}
+
+.engrenagem-flutuante img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 0 10px rgb(101, 96, 96));
+}
+
+/* CELULAR */
+
+@media (max-width: 520px) {
+    .engrenagem-flutuante {
+        width: 48px;
+        height: 48px;
+        right: 15px;
+        bottom: 15px;
+    }
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+    .engrenagem-flutuante {
+        animation: none;
+    }
+}
+
+
+/* =====================================================
+   ENGRENAGEM FLUTUANTE ANIMADA
+===================================================== */
+
+@keyframes engrenagem-animada {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    25% {
+        transform: translateY(-35px) rotate(90deg);
+    }
+
+    50% {
+        transform: translateY(0) rotate(180deg);
+    }
+
+    75% {
+        transform: translateY(35px) rotate(270deg);
+    }
+
+    100% {
+        transform: translateY(0) rotate(360deg);
+    }
+}
+/* Responsividade */
+@media (max-width: 520px) {
+    .engrenagem-flutuante {
+        width: 48px;
+        height: 48px;
+        right: 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .engrenagem-flutuante {
+        animation: none;
     }
 }
